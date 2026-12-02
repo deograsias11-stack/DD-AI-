@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b73"><title>DD AI — Msaidizi Wako</title>
+<style>
+:root{--blue:#123b73;--blue2:#1c579b;--gold:#efbd4b;--ink:#17243a;--muted:#64748b;--bg:#f3f6fb;--line:#e4eaf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:var(--white);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:2}
+.brand{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:-1px}.brand span{color:var(--gold)}.tag{font-size:12px;color:var(--muted);margin-top:2px}
+.free{font-size:12px;font-weight:800;color:#17683b;background:#e8f7ee;border-radius:30px;padding:8px 11px;white-space:nowrap}
+main{max-width:780px;margin:0 auto;padding:22px 15px 38px}.hero{background:linear-gradient(135deg,#123b73,#2464a8);color:white;border-radius:22px;padding:28px 21px;text-align:left;box-shadow:0 12px 30px #123b7320}
+.hero .eyebrow{font-size:12px;color:#ffdf91;font-weight:800;letter-spacing:1px}.hero h1{font-size:32px;line-height:1.15;margin:10px 0}.hero p{font-size:15px;line-height:1.6;color:#e7effa;margin:0;max-width:540px}
+.section-title{font-size:19px;color:var(--blue);margin:25px 2px 12px}.chat{background:white;border:1px solid var(--line);border-radius:19px;padding:15px;margin-top:16px;box-shadow:0 8px 25px #18365b0b}
+textarea{width:100%;min-height:112px;border:1px solid #d8e1ed;border-radius:13px;padding:14px;font:16px Arial;resize:vertical;outline-color:var(--blue)}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.tools button,.send{border:0;border-radius:12px;padding:12px 14px;font-size:14px;font-weight:750;cursor:pointer}.voice{background:#fff4d8;color:#76550d}.attach{background:#edf3fb;color:var(--blue)}.send{background:var(--blue);color:white;flex:1;min-width:115px}.tools button:active,.send:active{transform:scale(.98)}
+#preview{display:none;max-width:100%;max-height:180px;border-radius:12px;margin-top:12px}#answer{display:none;background:#f1f5fb;border-radius:13px;padding:13px;margin-top:13px;line-height:1.6;white-space:pre-wrap}
+.small{font-size:12px;color:var(--muted);line-height:1.5;margin:11px 2px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;min-height:100px}.item .emoji{font-size:22px}.item b{display:block;margin:7px 0 4px;font-size:14px}.item p{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.notice{margin-top:17px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:12px;color:var(--muted);line-height:1.6}footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:600px){main{padding-top:30px}.hero{padding:38px}.hero h1{font-size:39px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div><div class="brand">DD <span>AI</span></div><div class="tag">Msaidizi wako wa kila siku</div></div><div class="free">BURE KABISA</div></header>
+<main>
+<section class="hero"><div class="eyebrow">KARIBU KWENYE DD AI</div><h1>Mawazo yako, hatua zako.</h1><p>Uliza swali, jifunze jambo jipya, boresha biashara yako au pata msaada wa kazi. Unaweza kuandika au kutumia sauti.</p></section>
+<h2 class="section-title">Una jambo gani leo?</h2>
+<section class="chat"><textarea id="question" placeholder="Andika swali lako hapa kwa Kiswahili..."></textarea>
+<div class="tools"><button class="voice" type="button" onclick="speakInput()">🎙️ Zungumza</button><button class="attach" type="button" onclick="document.getElementById('photo').click()">🖼️ Weka picha</button><button class="send" type="button" onclick="sendQuestion()">Tuma swali ➜</button></div>
+<input id="photo" type="file" accept="image/*" hidden onchange="showPhoto(event)"><img id="preview" alt="Picha uliyochagua"><div id="answer" role="status"></div>
+<p class="small">Huu ni ukurasa wa mwanzo wa majaribio. Kwa sasa haujaunganishwa na injini halisi ya AI; majibu ya mazungumzo halisi yatahitaji hatua ya kuunganisha seva salama.</p></section>
+<h2 class="section-title">Huduma za DD AI</h2>
+<div class="grid">
+<div class="item"><div class="emoji">💬</div><b>Maswali na majibu</b><p>Pata msaada wa kuelewa mambo mbalimbali.</p></div>
+<div class="item"><div class="emoji">📚</div><b>Kujifunza</b><p>Jifunze masomo, lugha na ujuzi mpya.</p></div>
+<div class="item"><div class="emoji">💼</div><b>Biashara na kazi</b><p>Panga biashara, matangazo na maombi ya kazi.</p></div>
+<div class="item"><div class="emoji">🖼️</div><b>Kuelewa picha</b><p>Weka picha ili kupata msaada wa kuielewa.</p></div>
+<div class="item"><div class="emoji">🎙️</div><b>Sauti na maandishi</b><p>Wasiliana kwa kuandika au kuzungumza.</p></div>
+<div class="item"><div class="emoji">🌱</div><b>Mawazo mapya</b><p>Pata mawazo ya kupanga na kutatua changamoto.</p></div>
+</div>
+<div class="notice"><b>Huduma ni bure kabisa kwa sasa.</b> Hakuna ada ya usajili, hakuna kifurushi cha kulipia, na hakuna malipo ya Airtel Money. Kipengele cha malipo hakipo kwenye ukurasa huu.</div>
+</main><footer>DD AI · Msaidizi wako wa kila siku</footer>
+<script>
+function sendQuestion(){const q=document.getElementById('question').value.trim();const a=document.getElementById('answer');if(!q){a.style.display='block';a.textContent='Tafadhali andika swali lako kwanza.';return;}a.style.display='block';a.textContent='Umeandika: “'+q+'”\n\nUkurasa huu bado ni mfano wa majaribio. Hatua inayofuata ni kuunganisha DD AI na injini halisi ya AI ili iweze kujibu maswali yako.';}
+function speakInput(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Kivinjari hiki hakitumii utambuzi wa sauti. Tafadhali andika swali lako.');return;}const r=new SR();r.lang='sw-TZ';r.onresult=e=>{document.getElementById('question').value=e.results[0][0].transcript;};r.onerror=()=>alert('Sauti haikupokelewa. Jaribu tena au andika swali.');r.start();}
+function showPhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block';}
+</script></body></html>
